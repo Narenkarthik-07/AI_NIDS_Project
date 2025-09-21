@@ -1,0 +1,45 @@
+data:
+  nsl_kdd_path: "data/NSL-KDD/"
+  cicids2017_path: "data/CICIDS2017/"
+  processed_data_path: "data/processed/"
+  model_save_path: "data/models/"
+
+packet_capture:
+  interface: "any"
+  capture_filter: "tcp or udp or icmp"
+  max_packets: 10000
+  timeout: 300
+
+ml_models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+
+dashboard:
+  host: "127.0.0.1"
+  port: 8501
+  refresh_interval: 5
+
+alerts:
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender_email: "narenkarthik422@gmail.com"
+    sender_password: "jaoxfvrbbxlmmmje"
+    recipient_emails:
+      - "narenkarthik822@gmail.com"
+  telegram:
+    bot_token: "YOUR_BOT_TOKEN"
+    chat_ids:
+      - "YOUR_CHAT_ID"
+
+thresholds:
+  high_severity: 0.6
+  medium_severity: 0.4
+  low_severity: 0.2
